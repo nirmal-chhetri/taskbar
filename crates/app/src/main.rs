@@ -1,7 +1,14 @@
 #![windows_subsystem = "windows"]
 
-use common::APP_NAME;
+mod app;
+mod cli;
+mod engine;
+mod win;
 
 fn main() {
-    let _ = APP_NAME;
+    let code = app::run();
+    use std::io::Write;
+    let _ = std::io::stdout().flush();
+    let _ = std::io::stderr().flush();
+    std::process::exit(code);
 }
